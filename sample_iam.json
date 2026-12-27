@@ -1,0 +1,52 @@
+{
+    "account_id": "123456789012",
+    "root_mfa_enabled": false,
+    "policies": [
+      {
+        "name": "AdminAllAccess",
+        "arn": "arn:aws:iam::123456789012:policy/AdminAllAccess",
+        "statements": [
+          {
+            "effect": "Allow",
+            "action": ["*"],
+            "resource": "*"
+          }
+        ]
+      },
+      {
+        "name": "ReadOnlyLogs",
+        "arn": "arn:aws:iam::123456789012:policy/ReadOnlyLogs",
+        "statements": [
+          {
+            "effect": "Allow",
+            "action": ["logs:DescribeLogGroups", "logs:FilterLogEvents"],
+            "resource": "arn:aws:logs:us-east-1:123456789012:log-group:/app/*"
+          }
+        ]
+      }
+    ],
+    "users": [
+      {
+        "username": "deploy-bot",
+        "arn": "arn:aws:iam::123456789012:user/deploy-bot",
+        "email": "ops@example.com",
+        "console_login": true,
+        "mfa_enabled": false,
+        "access_keys": [
+          {
+            "key_id": "AKIAIOSFODNN7EXAMPLE",
+            "status": "Active",
+            "age_days": 145
+          }
+        ]
+      },
+      {
+        "username": "auditor-user",
+        "arn": "arn:aws:iam::123456789012:user/auditor-user",
+        "email": "audit@example.com",
+        "console_login": true,
+        "mfa_enabled": true,
+        "access_keys": []
+      }
+    ]
+  }
